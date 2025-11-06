@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forgot Password</title>
+<style>
+body {
+    background: #0f0f0f;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    background: #111;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px #00c6ff;
+    text-align: center;
+    width: 300px;
+}
+
+h2 {
+    color: #00c6ff;
+    text-shadow: 0 0 5px #00c6ff, 0 0 10px #00c6ff;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #00c6ff;
+    background: #111;
+    color: #fff;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #00c6ff;
+    color: #111;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 0 10px #00c6ff;
+    transform: translateY(10px);
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <h2>Forgot Password</h2>
+    <input type="email" placeholder="Enter your email" id="email"><br>
+    <button onclick=resetPassword()>Reset Password</button><br><br>
+    <a href="index.html" style="color:#00c6ff;">Back to Login</a>
+    
+</div>
+
+<script>
+function resetPassword() {
+    const email = document.getElementById("email").value;
+    if(email){
+        // هنا المفروض ترسل POST request للباك إند عشان يرسل الإيميل
+        alert("Email sent to " + email); 
+        setTimeout(function(){
+            window.location.href = "{% url 'password_reset_done' %}";
+        },100);
+    } else {
+        alert("Please enter your email!");
+    }
+}
+</script>
+
+</body>
+</html>

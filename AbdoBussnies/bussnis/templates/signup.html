@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Epic Sign Up</title>
+<style>
+/* ---- Background ---- */
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: black;
+  position: relative;
+}
+
+/* ---- Stars Layer ---- */
+.stars {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  animation: moveStars 100s linear infinite;
+  z-index: -1;
+}
+
+@keyframes moveStars {
+  from { transform: translate(0,0);}
+  to { transform: translate(-2000px,-1000px);}
+}
+
+/* ---- Sign Up Box ---- */
+.signup-box {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border-radius: 25px;
+  padding: 50px;
+  width: 380px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+  color: white;
+  text-align: center;
+  animation: fadeIn 1.2s ease-in-out;
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-30px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
+.signup-box h2 {
+  margin-bottom: 30px;
+  font-size: 30px;
+  font-weight: 700;
+  color: #00c6ff;
+  text-shadow: 0 0 10px #00c6ff;
+}
+
+/* ---- Inputs ---- */
+.input-box {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.input-box label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 14px;
+  color: #ccc;
+}
+
+.input-box input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  background: rgba(255,255,255,0.2);
+  color: white;
+  transition: 0.3s;
+}
+
+.input-box input:focus {
+  background: rgba(255,255,255,0.35);
+  box-shadow: 0 0 10px #00c6ff;
+}
+
+/* ---- Button ---- */
+.btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  animation: pulse 0.6s infinite alternate;
+  box-shadow: 0 5px 25px rgba(0, 198, 255, 0.7);
+}
+
+@keyframes pulse {
+  0% { transform: scale(1);}
+  100% { transform: scale(1.05) rotate(-1deg);}
+}
+
+/* ---- Extra Links ---- */
+.extra-links {
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.extra-links a {
+  color: #00c6ff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.extra-links a:hover {
+  text-shadow: 0 0 5px #00c6ff;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 420px) {
+  .signup-box {
+    width: 90%;
+    padding: 30px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<div class="signup-box">
+  <h2>Create Account 🚀</h2>
+  <form action="{% url 'signup' %}" method="POST">
+    {% csrf_token %}
+    <div class="input-box">
+      <label>Username</label>
+      <input type="text" name="username" placeholder="Enter your username" required>
+    </div>
+    <div class="input-box">
+      <label>Email</label>
+      <input type="email" name="gmail" placeholder="Enter your email" required>
+    </div>
+    <div class="input-box">
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Enter your password" required>
+    </div>
+    <div class="input-box">
+      <label>Confirm Password</label>
+      <input type="password" name="continue" placeholder="Confirm your password" required>
+    </div>
+    <button type="submit" class="btn">Sign Up</button>
+    <div class="extra-links">
+      <p>Already have an account? <a href="{% url 'login' %}">Login</a></p>
+    </div>
+  </form>
+</div>
+
+</body>
+</html>

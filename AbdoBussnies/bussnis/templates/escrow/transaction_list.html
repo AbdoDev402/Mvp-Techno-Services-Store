@@ -1,0 +1,93 @@
+{% extends 'escrow/base.html' %}
+
+{% block title %}قائمة المعاملات - نظام Escrow{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>
+                <i class="fas fa-list me-2"></i>قائمة المعاملات
+            </h2>
+            <a href="{% url 'create_transaction' %}" class="btn btn-primary">
+                <i class="fas fa-plus me-2"></i>معاملة جديدة
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                {% if transactions %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>رقم المعاملة</th>
+                                    <th>المشتري</th>
+                                    <th>البائع</th>
+                                    <th>المبلغ</th>
+                                    <th>الحالة</th>
+                                    <th>التاريخ</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for transaction in transactions %}
+                                <tr>
+                                    <td>
+                                        <strong>#{{ transaction.transaction_id }}</strong>
+                                    </td>
+                                    <td>
+                                        {% if transaction.buyer == user %}
+                                            <span class="badge bg-info">أنت</span>
+                                        {% else %}
+                                            {{ transaction.buyer.username }}
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if transaction.seller == user %}
+                                            <span class="badge bg-info">أنت</span>
+                                        {% else %}
+                                            {{ transaction.seller.username }}
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <strong class="text-success">${{ transaction.amount|floatformat:2 }}</strong>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-{{ transaction.status|yesno:'success,primary,warning,danger,secondary' }}">
+                                            {{ transaction.get_status_display }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        {{ transaction.created_at|date:"Y-m-d H:i" }}
+                                    </td>
+                                    <td>
+                                        <a href="{% url 'transaction_detail' transaction.transaction_id %}" 
+                                           class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                        <h5 class="text-muted">لا توجد معاملات</h5>
+                        <p class="text-muted">لم تقم بإنشاء أي معاملات بعد</p>
+                        <a href="{% url 'create_transaction' %}" class="btn btn-primary">
+                            <i class="fas fa-plus me-2"></i>إنشاء معاملة جديدة
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

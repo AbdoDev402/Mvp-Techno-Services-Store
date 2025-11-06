@@ -1,0 +1,74 @@
+<style>
+body {
+    background: #0f0f0f;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #fff;
+}
+
+.container {
+    background: #111;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px #00c6ff;
+    text-align: center;
+    width: 350px;
+}
+
+h2 {
+    color: #00c6ff;
+    text-shadow: 0 0 5px #00c6ff, 0 0 10px #00c6ff, 0 0 20px #00c6ff;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #00c6ff;
+    background: #111;
+    color: #fff;
+    text-align: center;
+}
+
+button {
+    padding: 10px 20px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #00c6ff;
+    color: #111;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 10px #00c6ff, 0 0 20px #00c6ff;
+    transition: 0.3s;
+}
+
+button:hover {
+    box-shadow: 0 0 20px #00ffff, 0 0 30px #00ffff, 0 0 40px #00ffff;
+}
+
+a {
+    color: #00c6ff;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+a:hover {
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff;
+}
+</style>
+<div class="container">
+    <h2>Reset Password</h2>
+    <form method="post">
+        {% csrf_token %}
+        <input type="password" name="new_password1" placeholder="New password" required><br>
+        <input type="password" name="new_password2" placeholder="Confirm new password" required><br>
+        <button type="submit">Change Password</button>
+    </form>
+</div>
